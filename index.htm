@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Song Ranker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🎵 Song Ranker</h1>
+
+  <!-- Navigation Tabs -->
+  <nav class="tab-nav">
+    <button onclick="showView('artistView')">Artist</button>
+    <button onclick="showView('albumView')">Album</button>
+    <button onclick="showView('rankingsView')">Rankings</button>
+  </nav>
+
+  <!-- Global loading indicator -->
+  <div id="loading" style="display:none;">Loading…</div>
+
+  <!-- Artist Search View -->
+  <div id="artistView" class="tab-content">
+    <div class="search-section">
+      <input type="text" id="artistInput" placeholder="Search for artist" />
+      <button id="searchArtistBtn">Search Artist</button>
+    </div>
+    <div id="artistResults"></div>
+  </div>
+
+  <!-- Album + Song View -->
+  <div id="albumView" class="tab-content" style="display:none;">
+    <h3>Selected Artist: <span id="selectedArtistName"></span></h3>
+
+    <!-- Optional album search -->
+    <div class="search-section">
+      <input type="text" id="albumInput" placeholder="Search album" />
+      <button id="albumSearchBtn">Search Album</button>
+    </div>
+    <div id="albumResults"></div>
+
+    <!-- Song search within selected album -->
+    <div id="songSearchSection" style="display:none;">
+      <h4>Search within selected album:</h4>
+      <input type="text" id="songInput" placeholder="Search song in album" />
+      <button id="songSearchBtn">Search Song</button>
+    </div>
+
+    <!-- Songs list -->
+    <div id="songs"></div>
+
+    <!-- Rankings for current artist -->
+    <h2>Your Ranking</h2>
+    <ol id="ranking"></ol>
+  </div>
+
+  <!-- Rankings View -->
+  <div id="rankingsView" class="tab-content" style="display:none;">
+    <h2>📊 Your Rankings</h2>
+    <div id="rankingsByArtist"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
